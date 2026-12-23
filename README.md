@@ -1,8 +1,12 @@
 # DataDirectory
 
+Live site: [https://datadirectory.vercel.app](https://datadirectory.vercel.app)
+
 Live search across open dataset catalogs. The largest hub is [Hugging Face Datasets](https://huggingface.co/datasets). DataDirectory also searches Kaggle, Data.gov, Zenodo, OpenML, UCI, Figshare, data.europa.eu, the AWS Registry of Open Data, and GitHub.
 
 The site indexes public metadata. It does not rehost dataset files.
+
+Source: [https://github.com/jaskirat1616/DataDirectory](https://github.com/jaskirat1616/DataDirectory)
 
 ## Run the site
 
