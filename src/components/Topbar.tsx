@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Mark } from "./Mark";
 import { GlassPill, InkPill } from "./Pills";
 
@@ -12,9 +13,9 @@ export function Topbar({
 }) {
   return (
     <header className="topbar enter">
-      <a href="/" className="topbar-logo" aria-label="DataDirectory home">
+      <Link href="/" className="topbar-logo" aria-label="DataDirectory home">
         <Mark className="h-10 w-10" />
-      </a>
+      </Link>
       <div className="topbar-actions">
         <GlassPill href={GITHUB} target="_blank" rel="noopener noreferrer" className="topbar-github">
           GitHub

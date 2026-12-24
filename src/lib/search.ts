@@ -49,6 +49,7 @@ export async function searchDatasets(opts: {
   const source = opts.source && opts.source !== "all" ? opts.source : "all";
   const limit = Math.min(Math.max(opts.limit || 24, 1), 60);
   const perSource = source === "all" ? Math.max(6, Math.ceil(limit / 2)) : limit;
+  const dataciteTimeout = source === "all" ? 4500 : 20000;
 
   const domainInfo = getDomain(domain);
   const landmarkQuery = query || domainInfo?.query || "";
@@ -62,7 +63,7 @@ export async function searchDatasets(opts: {
   const settled = await Promise.all(
     targets.map(async (id) => {
       try {
-        const results = await searchSource(id, query, domain || undefined, perSource);
+        const results = await searchSource(id, query, domain || undefined, perSource, id === "datacite" ? dataciteTimeout : undefined);
         const status: SourceStatus = { id, label: SOURCE_LABELS[id], ok: true, count: results.length };
         return { status, results };
       } catch (error) {
@@ -79,12 +80,12 @@ export async function searchDatasets(opts: {
   );
 
   const sources: SourceStatus[] = [
-    {
-      id: "landmark",
+    ...(source === "all" || source === "landmark" ? [{
+      id: "landmark" as const,
       label: SOURCE_LABELS.landmark,
       ok: true,
       count: landmarks.length,
-    },
+    }] : []),
     ...settled.map((item) => item.status),
   ];
 

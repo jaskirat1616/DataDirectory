@@ -9,6 +9,29 @@ export const SOURCE_IDS = [
   "europa",
   "aws",
   "github",
+  "datacite",
+  "gbif",
+  "datagovuk",
+  "nasa",
+  "dryad",
+  "cern",
+  "canada",
+  "australia",
+  "ncbi",
+  "pangaea",
+  "hdx",
+  "france",
+  "nyc",
+  "ireland",
+  "openneuro",
+  "worldbank",
+  "cdc",
+  "chicago",
+  "calgary",
+  "edmonton",
+  "losangeles",
+  "washington",
+  "nystate",
   "landmark",
 ] as const;
 
@@ -41,6 +64,7 @@ export type DatasetDetail = DatasetHit & {
     columns: string[];
     rows: string[][];
   };
+  visuals?: { src: string; alt: string }[];
 };
 
 export type SourceStatus = {
@@ -72,5 +96,28 @@ export const SOURCE_LABELS: Record<SourceId, string> = {
   europa: "data.europa.eu",
   aws: "AWS Open Data",
   github: "GitHub",
+  datacite: "DataCite",
+  gbif: "GBIF",
+  datagovuk: "data.gov.uk",
+  nasa: "NASA Earthdata",
+  dryad: "Dryad",
+  cern: "CERN Open Data",
+  canada: "Open Canada",
+  australia: "data.gov.au",
+  ncbi: "NCBI GEO",
+  pangaea: "PANGAEA",
+  hdx: "HDX",
+  france: "data.gouv.fr",
+  nyc: "NYC Open Data",
+  ireland: "data.gov.ie",
+  openneuro: "OpenNeuro",
+  worldbank: "World Bank",
+  cdc: "CDC",
+  chicago: "Chicago Open Data",
+  calgary: "Calgary Open Data",
+  edmonton: "Edmonton Open Data",
+  losangeles: "Los Angeles Open Data",
+  washington: "Washington State",
+  nystate: "New York State",
   landmark: "Landmark",
 };

@@ -1,0 +1,27 @@
+DataDirectory • Motion
+Source notes for the 22.9-second launch film
+
+Interface and logo
+The DataDirectory SVG and interface captures come from https://datadirectory.vercel.app/
+The animated catalog montage uses titles from the Landmark index and UCI Machine Learning Repository. The cards and instrument panels are motion graphics created for this film.
+
+Waymo Open Motion Dataset
+https://waymo.com/open/about/
+https://waymo.com/favicon.png
+The abstract particle graphic uses the published count of 103,354 segments. Each dot stands for one segment. The positions are decorative. No raw Waymo sensor frames or location coordinates appear in the film.
+
+Solar observations
+Courtesy of NASA/SDO and the AIA science team. The 304 Å sequence was cropped and sped up.
+https://sdo.gsfc.nasa.gov/assets/img/latest/latest_1024_0304.mp4
+
+Robotics
+LeRobot • SO-100 pick and place
+https://huggingface.co/datasets/lerobot/svla_so100_pickplace/tree/v2.1
+LeRobot • ALOHA static towel
+https://huggingface.co/datasets/lerobot/aloha_static_towel/tree/v2.1
+
+Both recordings use episode 000000. The camera clips were excerpted, retimed, resized and composited with plots generated from observation.state. The charts scale each channel independently to its recorded range. The numeric readouts use the original state values rounded to two decimal places. The videos and joint measurements use matching frame indices. The SO-100 recording uses the overhead and wrist cameras. ALOHA uses the high, low and both wrist cameras.
+Both LeRobot datasets are distributed under Apache License 2.0, included in Apache-2.0.txt.
+
+Audio
+Original instrumental and effects generated with Sound, edited and mixed for the film.

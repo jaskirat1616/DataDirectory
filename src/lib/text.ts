@@ -33,6 +33,14 @@ export function pickLang(value: unknown): string {
   return "";
 }
 
+export function formatBytes(value: number | undefined): string {
+  if (value == null || !Number.isFinite(value) || value < 0) return "";
+  if (value < 1024) return `${value} B`;
+  if (value < 1024 ** 2) return `${(value / 1024).toFixed(value < 10 * 1024 ? 1 : 0)} KB`;
+  if (value < 1024 ** 3) return `${(value / 1024 ** 2).toFixed(1)} MB`;
+  return `${(value / 1024 ** 3).toFixed(1)} GB`;
+}
+
 export function detailPath(source: string, id: string): string {
   const encoded = id
     .split("/")
@@ -43,6 +51,7 @@ export function detailPath(source: string, id: string): string {
 
 export function formatCount(n: number | undefined): string {
   if (n == null || Number.isNaN(n)) return "—";
+  if (n >= 1_000_000_000) return `${(n / 1_000_000_000).toFixed(n >= 10_000_000_000 ? 0 : 1)}B`;
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1)}M`;
   if (n >= 1_000) return `${(n / 1_000).toFixed(n >= 10_000 ? 0 : 1)}k`;
   return String(n);

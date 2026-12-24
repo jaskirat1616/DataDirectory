@@ -12,7 +12,7 @@ function createServer(): McpServer {
     "search_datasets",
     {
       description:
-        "Search open datasets across Hugging Face, Kaggle, Data.gov, Zenodo, OpenML, UCI, Figshare, data.europa.eu, AWS Open Data, GitHub, and landmark records.",
+        `Search open datasets across ${SOURCE_IDS.map(id => SOURCE_LABELS[id]).join(", ")}.`,
       inputSchema: z.object({
         query: z.string().describe("Dataset name or topic, for example mnist or climate"),
         domain: z.string().optional().describe("Optional domain id such as vision, language, climate"),

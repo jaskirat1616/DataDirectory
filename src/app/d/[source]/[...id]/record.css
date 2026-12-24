@@ -1,0 +1,82 @@
+.record {
+  max-width: 1160px;
+  margin: auto;
+  padding: calc(var(--topbar) + 38px + env(safe-area-inset-top,0px)) clamp(20px,4vw,48px) 86px;
+  overflow-wrap: anywhere;
+}
+.record button { cursor:pointer }
+.record button:disabled { opacity:.32; cursor:default }
+.record h2 { font-size:25px; font-weight:500; letter-spacing:-.035em }
+.record-head { display:grid; grid-template-columns:minmax(0,1fr) min(34%,346px); gap:6%; align-items:center; margin:36px 0 48px }
+.record h1 { font-size:clamp(40px,5vw,70px); text-wrap:balance; line-height:1.03 }
+.record-intro { margin-top:20px; font-size:clamp(17px,1.5vw,20px); line-height:1.5; color:#606060; letter-spacing:-.015em }
+.record-intro button { margin-left:8px; font-size:15px; color:#151515; text-decoration:underline }
+.record-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px }
+.record-actions > *, .copy-action { min-height:46px; padding:0 20px; font-size:15px; font-weight:500 }
+.record-actions .ink-pill span { transition:transform .3s var(--spring) }
+.record-actions .ink-pill:hover span { transform:translate(3px,-3px) }
+.copy-action span { display:flex; gap:8px; align-items:center }
+.underlink { text-decoration:underline; text-underline-offset:4px; text-decoration-color:#0003 }
+.underlink:hover { text-decoration-color:currentColor }
+.record-card {
+  position:relative; display:flex; flex-direction:column; justify-content:space-between;
+  aspect-ratio:1.57; padding:5.5% 6%; overflow:hidden; color:white; font-weight:500; font-size:14px;
+  border-radius:clamp(18px,2vw,26px); background:linear-gradient(125deg,#333,#080808 65%,#242424);
+  box-shadow:inset 0 1px 1px #ffffff59,0 18px 24px -12px #0004,0 5px 10px -4px #0002;
+}
+.record-card::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at var(--shine,18%) 0%,#fff2,transparent 80%);
+}
+.record-card i { height:18px; width:58px; flex-shrink:0; background:repeating-linear-gradient(90deg,white 0 2px,transparent 2px 4px,white 4px 5px,transparent 5px 7px,white 7px 11px,transparent 11px 14px); }
+.contours { position:absolute; width:100%; left:0; top:20% }
+.record-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(21%,1fr)); gap:24px; padding:24px 0; border-block:1px solid #0002 }
+.record-facts dt { font-size:14px; color:#666 }
+.record-facts dd { font-size:clamp(17px,1.6vw,21px); font-weight:500; letter-spacing:-.025em; margin-top:4px }
+.record-tools { margin-top:42px }
+.record-tabs { position:relative; display:flex; border-radius:40px; background:#f3f3f3; width:max-content; padding:4px; max-width:100% }
+.record-tabs::before { content:""; position:absolute; inset:4px auto 4px 0; width:var(--width); transform:translateX(var(--left)); border-radius:28px; background:#101010 }
+.record-tabs button { z-index:1; font-size:15px; font-weight:500; padding:10px clamp(12px,2vw,24px); border-radius:30px }
+.record-tabs button:focus-visible { outline-offset:1px; outline-color:#888 }
+.record-tabs button[aria-pressed=true] { color:white; background:#101010 }
+.record-tabs[style] button { background:transparent }
+.record-panel { margin-top:28px }
+.record-panel .chip { white-space:normal; font-size:14px }
+.table-wrap { overflow:auto; border:1px solid #0002; border-radius:20px }
+.table-wrap table { text-align:left; font-size:14px; width:100%; font-variant-numeric:tabular-nums }
+.table-wrap th { background:#f5f5f6; font-weight:500; white-space:nowrap }
+.table-wrap th span { margin-left:5px; color:#666 }
+.table-wrap th button, .table-wrap td { padding:14px 18px }
+.table-wrap td { border-top:1px solid #0001; color:#444; min-width:120px; max-width:380px }
+.table-wrap tbody tr:hover { background:#f9f9f9 }
+@media (max-width:760px) {
+  .record-head { grid-template-columns:1fr; gap:28px; margin:24px 0 32px }
+  .record-card { width:min(100%,360px); justify-self:center; padding:18px 20px }
+  .record-facts { grid-template-columns:1fr 1fr; gap:20px }
+  .record-actions > * { padding:0 14px; font-size:14px }
+  .record-tabs button { font-size:14px; padding:10px clamp(8px,3vw,18px) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .record-head > div:first-child > *, .record-facts, .record-tools { animation:focus-up .55s var(--ease-enter) backwards }
+  .record-intro { animation-delay:65ms!important }
+  .record-actions { animation-delay:120ms!important }
+  .record-facts { animation-delay:170ms }
+  .record-tools { animation-delay:210ms }
+  .record-card { transform:perspective(850px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-3deg); transition:transform .35s ease-out; animation:unfold .8s var(--spring) backwards }
+  .contours path { stroke-dasharray:1; animation:trace 1.2s ease-out backwards }
+  .contours { animation:drift 5s ease-in-out infinite alternate }
+  .record-tabs::before { transition:transform .42s var(--spring),width .32s ease }
+  .record-tabs button { transition:color .22s }
+  .record-panel, .table-wrap tbody, .copy-action span { animation:focus-up .3s ease-out }
+  .visual-card img { transition:transform .4s var(--spring) }
+  .visual-card:hover img { transform:scale(1.07) }
+}
+@keyframes unfold { from { opacity:0; transform:perspective(850px) rotateY(-46deg) rotate(8deg) scale(.82) } }
+@keyframes trace { from { stroke-dashoffset:1 } }
+@keyframes drift { to { transform:translateY(4%) scaleY(.88) } }
+
+@media(max-width:440px) {
+  .record-actions { gap:6px }
+  .record-actions > * { padding:0 11px; font-size:13px; gap:4px }
+  .record-actions .copy-action span { gap:4px }
+}

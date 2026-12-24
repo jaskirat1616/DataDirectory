@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Sans } from "next/font/google";
+import { AsciiTransition } from "@/components/AsciiTransition";
 import "./globals.css";
 
 const instrument = Instrument_Sans({
@@ -11,14 +12,17 @@ const instrument = Instrument_Sans({
 export const metadata: Metadata = {
   title: "DataDirectory",
   description:
-    "Search open datasets across Hugging Face, Kaggle, Data.gov, Zenodo, OpenML, UCI, and other public catalogs.",
+    "Search open datasets across DataCite, Hugging Face, GBIF, government portals, GitHub, and other public catalogs.",
   icons: { icon: "/favicon.svg" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${instrument.variable} h-full antialiased`}>
-      <body className="min-h-full bg-white text-black">{children}</body>
+      <body className="min-h-full bg-white text-black">
+        {children}
+        <AsciiTransition />
+      </body>
     </html>
   );
 }
